@@ -535,10 +535,9 @@
             
             <h2>🎯 What It Catches</h2>
             <ul>
-                <li>Single digit errors (95% detection rate)</li>
-                <li>Adjacent digit transpositions (98% detection rate)</li>
-                <li>Jump transpositions (most cases)</li>
-                <li>Random digit substitutions</li>
+                <li>Every single-digit error (100%: changing one digit always breaks the checksum)</li>
+                <li>Adjacent digit transpositions (98%: every swap except 09 ↔ 90)</li>
+                <li>Most twin errors like 11 → 55 (93%: misses 22 ↔ 55, 33 ↔ 66, 44 ↔ 77)</li>
             </ul>
 
             <h2>⚠️ What It Doesn't Validate</h2>
@@ -547,12 +546,13 @@
                 <li>Expiration date, CVV, or billing information</li>
                 <li>Whether the card has been stolen or reported</li>
                 <li>All transposition errors (09 ↔ 90 passes Luhn)</li>
+                <li>Jump transpositions like 123 → 321 (never caught: digits two apart get the same weight)</li>
             </ul>
 
             <h2>💡 Real-World Usage</h2>
             <p>
                 Luhn validation is your <strong>first line of defense</strong> before making expensive API calls to payment processors. 
-                It catches 99% of typos instantly, saves money on unnecessary API requests, and provides immediate feedback to users.
+                It catches the most common typos instantly, saves money on unnecessary API requests, and provides immediate feedback to users.
             </p>
         </div>
 
